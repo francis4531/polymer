@@ -109,8 +109,7 @@ a{color:inherit;text-underline-offset:3px}[hidden]{display:none!important}
 <div class="lr"><span>Human interpreter by phone, list price</span><div><i style="--c:#7d2110;width:58%"></i>$1.25 to $4.00</div></div>
 <div class="lr"><span>Human interpreter, state contracts</span><div><i style="--c:#e2492c;width:11%"></i>$0.47 to $0.75</div></div>
 <div class="lr"><span>AI translation, public price</span><div><i style="--c:#ffd23f;width:6px"></i>about $0.04</div></div>
-<p>Prices are per minute. Bars show the top of each range. OpenAI lists 3.4 cents and Palabra 4 cents, and a call that needs both directions may cost about double. So "cheaper than an interpreter" is true for everyone. "It never leaves your cloud, and it fits on hardware you can afford" is much harder to match.</p>
-<p><b>Fix this first.</b> Your public site describes Polymer as an engine for voice agents. I could not find translation on it. If this is the market, say so there.</p></div></div></section>
+<p>Prices are per minute. Bars show the top of each range. OpenAI lists 3.4 cents and Palabra 4 cents, and a call that needs both directions may cost about double. So "cheaper than an interpreter" is true for everyone. "It never leaves your cloud, and it fits on hardware you can afford" is much harder to match.</p></div></div></section>
 <section class="band fit" id="s-fit"><div class="in"><h2>Polymer fits in the middle, and the rest can stay</h2><p class="lead">The buyer keeps their phone system, their records and their staff. Polymer is the one new piece.</p>
 <div class="flow">
 <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h12l6 15-8 6q5 11 14 15l6-8 14 7v10q0 6-8 6Q10 55 8 16q0-8 6-8Z" fill="var(--ink)"/></svg><h3>Their phone system</h3><p>Genesys, NICE, Five9 or whatever they use. They keep it.</p></div><span aria-hidden="true">&#8644;</span>
@@ -188,7 +187,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sun);cursor
 <style>
 .quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:30px}
 .quiz article{background:var(--blush);border-radius:28px 28px 28px 5px;padding:26px 24px}.quiz{align-items:start}
-.quiz h3{font-size:23px;min-height:2.5em}.ask{display:flex;gap:8px;margin-top:14px}
+.quiz h3{font-size:23px;min-height:2.5em}.qs{margin-top:24px;font-size:22px;font-weight:800;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:44px}.qs button{border:0;border-radius:99px;background:var(--ink);color:var(--bg);padding:0 22px;font-size:17px;font-weight:700}.ask{display:flex;gap:8px;margin-top:14px}
 .ask button{flex:1;border:2px solid var(--ink);background:none;border-radius:12px;font-weight:700}
 .ask button.hit{background:var(--ink);color:var(--bg)}
 .ans{margin-top:16px}.ans strong{font-size:22px;color:var(--redink);display:block}.ans p+p{margin-top:10px}
@@ -197,7 +196,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sun);cursor
 <section class="band"><div class="in">
 <h2>Four beliefs that can sink the pitch</h2>
 <p class="lead">Private voice companies repeat these often. A sharp buyer will catch you. Guess before you look.</p>
-<div class="quiz" id="quiz"></div></div></section>
+<div class="quiz" id="quiz"></div><p class="qs"><span id="qs" aria-live="polite"></span><button type="button" id="again" hidden>Play again</button></p></div></section>
 
 <style>
 .talk{background:var(--sky)}.room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);margin-top:28px}
@@ -363,7 +362,7 @@ const BL=[['call','The kind of call you will translate','for example lost cards'
 const WK=[['Monday','The customer','Your first customer tells the story in their own words, with their name on it.'],['Tuesday','The number','Publish the test, the card, the calls and the steps. Invite anyone to repeat it.'],['Wednesday','The try-it kit','Let an engineer run Polymer in their own cloud in an afternoon.'],['Thursday','The partner','Announce who sets it up and supports it, so buyers know they are not alone.'],['Friday','The phone','You call the waitlist yourself. Start with the ones in your first market.']];
 const S=[['access','People you can reach'],['comp','Paperwork ready'],['pain','How badly they need translation in private']];
 let st={opt:1,say:5,use:0,guess:{},doc:'health',calls:250,per:60,cost:30000,footprint:'no',runway:'ok',v:Object.fromEntries(V.map(x=>[x.k,{access:1,comp:1,pain:x.k==='bpo'?2:3}])),checks:{},gates:[0,0,0,0,0],gate:0,b:{}};
-const save=()=>{try{localStorage.setItem('polymer-v2',JSON.stringify(st))}catch(e){}};
+const save=()=>{try{localStorage.setItem('polymer-v2',JSON.stringify({...st,guess:{}}))}catch(e){}};
 const pressed=(box,i)=>[...$(box).children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
 const btns=(box,arr,fn)=>{html(box,arr.map(t=>`<button type="button">${t}</button>`).join(''));[...$(box).children].forEach((b,i)=>b.onclick=()=>fn(i))};
 
@@ -381,8 +380,9 @@ const pile=(id,n)=>{const m=Math.min(n,48);html(id,Array.from({length:Math.ceil(
 const calc=()=>{const a=Math.ceil(st.calls/64)*3,b=Math.ceil(st.calls/st.per),d=a-b;$('o-calls').textContent=st.calls;$('o-per').textContent=st.per;$('o-cost').textContent=usd(st.cost);
  $('verdict').textContent=d>0?`At ${st.per} calls a card, you need ${d} fewer and save about ${usd(d*st.cost)}`:d===0?'A tie. That will not win a deal.':`${-d} more ${d<-1?'cards':'card'}. The size story falls apart here.`;
  const nm=(n,t)=>`<b>${n}</b>${n>1?'cards':'card'} with ${t}${n>48?' (first 48 drawn)':''}`;html('n-them',nm(a,"NVIDIA's published setup"));html('n-you',nm(b,'Polymer'));pile('p-them',a);pile('p-you',b)};
-const quiz=()=>{html('quiz',Q.map((q,i)=>`<article><h3>${q.q}</h3><div class="ask"><button type="button" data-g="1">True</button><button type="button" data-g="0">False</button></div><div class="ans" aria-live="polite" ${st.guess[i]==null?'hidden':''}><p><strong></strong>${q.a}</p><p>${q.s}</p></div></article>`).join(''));
- [...$('quiz').children].forEach((el,i)=>{const show=()=>{const g=st.guess[i];if(g==null)return;el.querySelector('.ans').hidden=false;el.querySelector('strong').textContent=g==0?'Right, it is false.':'It is false.';el.querySelectorAll('button').forEach(b=>b.classList.toggle('hit',b.dataset.g==g))};el.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.guess[i]=b.dataset.g;save();show()});show()})};
+const score4=()=>{const g=Object.values(st.guess),n=g.length,k=g.filter(x=>x==0).length;$('qs').textContent=n<Q.length?(n?`${n} of ${Q.length} answered`:''):`You got ${k} of ${Q.length} right.`;$('again').hidden=n<Q.length};
+const quiz=()=>{score4();$('again').onclick=()=>{st.guess={};quiz();$('quiz').querySelector('button').focus()};html('quiz',Q.map((q,i)=>`<article><h3>${q.q}</h3><div class="ask"><button type="button" data-g="1">True</button><button type="button" data-g="0">False</button></div><div class="ans" aria-live="polite" ${st.guess[i]==null?'hidden':''}><p><strong></strong>${q.a}</p><p>${q.s}</p></div></article>`).join(''));
+ [...$('quiz').children].forEach((el,i)=>{const show=()=>{const g=st.guess[i];if(g==null)return;el.querySelector('.ans').hidden=false;el.querySelector('strong').textContent=g==0?'Right, it is false.':'It is false.';el.querySelectorAll('button').forEach(b=>b.classList.toggle('hit',b.dataset.g==g))};el.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.guess[i]=b.dataset.g;show();score4()});show()})};
 const say=i=>{st.say=i;save();pressed('says',i);const r=R[i];html('reply',`<p class="reply">${r.r}</p><dl><div><dt>What they are good at</dt><dd>${r.w}</dd></div><div><dt>Watch out</dt><dd>${r.c}</dd></div></dl>`);const x=VS[i];html('vs',`<div class="vr vh"><span></span><b>${x[0]}</b><b>Polymer</b></div>`+['What it is','Where it runs','Hardware the customer needs','How they pay'].map((l,j)=>`<div class="vr"><h3>${l}</h3><p>${x[1+j*2]}</p><p>${x[2+j*2]}</p></div>`).join(''))};
 
 const score=x=>{const s=st.v[x.k];return x.pull+s.access*1.3+s.comp*.8+s.pain};
@@ -433,7 +433,7 @@ const launch=()=>{html('scope',SCO.map(x=>`<div style="--c:${x[1]};--t:${x[2]}">
  BL.forEach(([k])=>{$('b-'+k).value=st.b[k]||'';$('b-'+k).oninput=e=>{st.b[k]=e.target.value;save();sheet()}});
  $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText($('sheet').innerText)}catch(e){ok=0;getSelection().selectAllChildren($('sheet'))}$('copy').textContent=ok?'Copied':'Selected. Press copy on your keyboard';setTimeout(()=>$('copy').textContent='Copy the page',2500)};doors();sheet()};
 const start=d=>{let l;try{l=JSON.parse(localStorage.getItem('polymer-v2'))}catch(e){}
- for(const o of[l,d])if(o&&typeof o==='object'){const v=o.v||{};for(const k of['calls','per','cost'])if(+o[k]>0)st[k]=+o[k];for(const k of['footprint','runway'])if(o[k])st[k]=o[k];if(OPT[o.opt])st.opt=o.opt;if(R[o.say])st.say=o.say;if(UC[o.use])st.use=o.use;st.guess=o.guess||st.guess;st.checks=o.checks||st.checks;if(Array.isArray(o.gates)&&o.gates.length===5)st.gates=o.gates.map(x=>x?1:0);if(G[o.gate])st.gate=o.gate;if(o.b&&typeof o.b==='object')st.b={...o.b};V.forEach(x=>Object.assign(st.v[x.k],v[x.k]||{}))}
+ for(const o of[l,d])if(o&&typeof o==='object'){const v=o.v||{};for(const k of['calls','per','cost'])if(+o[k]>0)st[k]=+o[k];for(const k of['footprint','runway'])if(o[k])st[k]=o[k];if(OPT[o.opt])st.opt=o.opt;if(R[o.say])st.say=o.say;if(UC[o.use])st.use=o.use;st.checks=o.checks||st.checks;if(Array.isArray(o.gates)&&o.gates.length===5)st.gates=o.gates.map(x=>x?1:0);if(G[o.gate])st.gate=o.gate;if(o.b&&typeof o.b==='object')st.b={...o.b};V.forEach(x=>Object.assign(st.v[x.k],v[x.k]||{}))}
  btns('picks',OPT.map(o=>o.n),opt);btns('says',R.map(r=>r.q),say);btns('ub',UC.map(u=>u.n),use);use(st.use);btns('jump',V.map(x=>x.n),doc);opt(st.opt);say(st.say);quiz();
  const SC=[['#fff','#1d1512'],['#ffd23f','#1d1512'],['#ffb39f','#1d1512'],['#c93c20','#fff'],['#4a1409','#fff']];
  html('five',F.map((f,i)=>`<li style="--i:${i};--c:${SC[i][0]};--t:${SC[i][1]}">${i===4?'<svg viewBox="0 0 150 130" aria-hidden="true"><path d="M58 20h84v110H58Z" fill="#7d2110"/><path d="M68 30h64v100H68Z" fill="#ffe9b8"/><path d="M132 30l16-12v112h-16Z" fill="#e2492c"/><rect x="24" y="72" width="58" height="42" rx="8" fill="#e2492c" stroke="#fff" stroke-width="4"/><path d="M40 89v8M49 82v22M58 87v12M67 91v4" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><path d="M18 114h70v6H18Z" fill="#7d2110"/><circle cx="34" cy="124" r="6" fill="#1d1512"/><circle cx="72" cy="124" r="6" fill="#1d1512"/></svg>':''}<h3>${f[0]}</h3><p>${f[1]}</p><p>${f[2]}</p></li>`).join(''));
