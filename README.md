@@ -1,4 +1,4 @@
-# Polymer true north
+# Polymer market notes for Samer
 
 One-page site with three tabs: Position, First market and Launch.
 
