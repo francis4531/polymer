@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polymer true north, by 453 Labs</title>
+<meta name="description" content="How to position Polymer, which market to enter first, and when it is ready to launch.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Polymer true north"><meta property="og:description" content="How to position Polymer, which market to enter first, and when it is ready to launch."><meta property="og:type" content="website"><meta property="og:url" content="https://polymer.453labs.com/"><meta property="og:image" content="https://polymer.453labs.com/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110f);--ink:light-dark(#1d1512,#f6ece6);--soft:light-dark(#5d4f49,#c2b2a9);--line:light-dark(#e4d9d3,#3a302b);--red:#e2492c;--redink:light-dark(#b9331a,#ff8f73);--sky:light-dark(#bfe1fb,#17304a);--sun:#ffd23f;--blush:light-dark(#ffe3da,#33201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(30px,4.2vw,42px)}h3{font-size:19px;line-height:1.25}
+p{max-width:66ch}.lead{font-size:18px;margin-top:12px}.small{font-size:14px;color:var(--soft)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--redink);outline-offset:2px}
+a{color:inherit;text-underline-offset:3px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);background:var(--sky)}
+.top b{font-weight:800}.tabs{display:flex;gap:6px}
+.tabs button{border:0;border-radius:99px;padding:0 18px;background:transparent;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top"><b>453 Labs for Polymer</b>
+<div class="tabs" role="tablist" aria-label="Views"><button id="t-map" role="tab" aria-controls="map-view">Position</button><button id="t-compass" role="tab" aria-controls="compass-view">First market</button><button id="t-launch" role="tab" aria-controls="launch-view">Launch</button></div></header>
+
+<main id="map-view" role="tabpanel" aria-labelledby="t-map">
+<style>
+.ans3{background:#4a1409;color:#fff;padding-top:clamp(20px,3vw,40px)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:30px}
+.three article{display:flex;flex-direction:column;border-top:5px solid var(--sun);padding-top:14px}.three .qq{font-size:17px;font-weight:700;color:var(--sun)}
+.three h3{font-weight:800;letter-spacing:-.02em;text-wrap:balance;font-size:clamp(26px,2.9vw,36px);line-height:1.12;margin:8px 0 12px}.three article p+p{margin-top:10px}
+.three button{border:0;background:var(--sun);color:#1d1512;border-radius:99px;padding:0 20px;font-weight:700;align-self:start;margin-top:18px}
+.three .end2{margin-top:auto}
+.fit h2+p{margin-top:12px}.flow{margin-top:34px}.flow .me{border:7px solid var(--sun)}.me>b{display:block;background:var(--sun);color:#1d1512;margin:-22px -22px 18px;padding:8px 20px 12px;font-size:15px;line-height:1.3}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.15fr) 44px minmax(0,1fr);align-items:stretch;gap:8px}
+.flow>div{border-radius:16px;padding:22px;background:var(--sky)}.flow .me{background:var(--red);color:#fff}.flow svg{display:block;height:64px;margin-bottom:12px}
+.flow h3{font-size:22px}.flow p{margin-top:6px;font-size:16px}.flow>span{align-self:center;text-align:center;font-size:34px;font-weight:800;line-height:1}
+.human{margin-top:16px;font-weight:700}
+@media(max-width:760px){.three{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow>span{transform:rotate(90deg)}}
+</style>
+<section class="open"><style>
+.open{background:var(--sun);color:#1d1512;padding:clamp(24px,3.4vw,48px) max(5vw,16px) 0;overflow:hidden;border-bottom:26px solid #4a1409}
+.og{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,48px);align-items:end}
+.og>div{align-self:center;padding-bottom:28px}.open h1{font-size:clamp(38px,5.4vw,70px);line-height:.98;letter-spacing:-.035em}
+.open .lead{font-size:20px;font-weight:700;min-height:3.1em;margin-top:20px}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.try button{border:3px solid #1d1512;background:none;border-radius:99px;padding:0 20px;font-weight:700}.try button[aria-pressed=true]{background:#1d1512;color:#fff}
+#door{display:block;width:100%;overflow:visible;margin-bottom:-2px}#door text{font-family:"Schibsted Grotesk",sans-serif}
+#door .w{fill:#5c170a;transition:fill .5s .9s}#door .room{fill:#4a1409;transition:fill .5s .8s}#door .who{opacity:.0;transition:opacity .5s .9s}
+#door .gate{transition:transform .45s;transform:none}#door .lock{transition:opacity .3s}
+.rackbig,.small1{transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+#door.big .rackbig{transform:translateX(128px)}#door.big .small1{transform:translateX(44px)}
+#door.big .lock{animation:no .4s 1s 2}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#door .small1{transform:translateX(386px)}#door.big .waves{opacity:0}
+#door.poly .gate{transform:translateY(-112px);opacity:0}#door.poly .lock{opacity:0}
+#door.poly .w{fill:#ffe9b8}#door.poly .room{fill:#ffd9a0}#door.poly .who{opacity:1}
+#door.poly .waves path{animation:wv 1.5s infinite}#door.poly .waves path:nth-child(2){animation-delay:.2s}#door.poly .waves path:nth-child(3){animation-delay:.4s}@keyframes wv{50%{opacity:.2}}
+@media(max-width:760px){.og{grid-template-columns:1fr}.og>div{padding:0}.open .lead{min-height:0;font-size:18px;margin-top:14px}}
+</style><div class="og"><div><h1>You built it small. That is what opens the locked doors.</h1>
+<p class="lead" id="door-t" aria-live="polite">Small enough to approve. The door opens, and the voice stays inside.</p>
+<div class="try" id="try"><button type="button" aria-pressed="false">Send in the usual stack</button><button type="button" aria-pressed="true">Send in Polymer</button></div></div>
+<svg id="door" class="poly" viewBox="0 0 700 450" role="img" aria-label="A tall stack of servers is too big for the customer's door. A small Polymer box rolls straight in and the building lights up.">
+<path d="M330 440 L700 440 700 450 330 450Z" fill="#33100a"/>
+<rect x="330" y="58" width="350" height="384" fill="#e2492c"/><path d="M640 58h40v384h-40Z" fill="#b9331a"/><rect x="318" y="44" width="374" height="18" rx="4" fill="#7d2110"/>
+<path d="M432 44V14h146v30" fill="#1d1512"/><text x="505" y="37" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Your customer</text>
+<rect class="w" x="372" y="92" width="72" height="62" rx="5"/><rect class="w" x="474" y="92" width="72" height="62" rx="5"/><rect class="w" x="576" y="92" width="72" height="62" rx="5"/><rect class="w" x="372" y="190" width="72" height="62" rx="5"/><rect class="w" x="474" y="190" width="72" height="62" rx="5"/><rect class="w" x="576" y="190" width="72" height="62" rx="5"/><g class="who" transform="translate(408 126)"><path d="M-22 26q0-28 22-28t22 28Z" fill="#23538a"/><circle cy="-15" r="13" fill="#8a5237"/><path d="M-13-15q-2-15 13-15t13 13q-14 1-18-6-2 6-8 8Z" fill="#1d1512"/><path d="M-14-14a14 14 0 0 1 28 0M-13-12v7h10" fill="none" stroke="#1d1512" stroke-width="3"/></g><g class="who" transform="translate(612 126)"><path d="M-22 26q0-28 22-28t22 28Z" fill="#3d7d63"/><circle cy="-15" r="13" fill="#e0ab84"/><path d="M-13-15q-2-15 13-15t13 13q-14 1-18-6-2 6-8 8Z" fill="#6b3a1c"/><path d="M-14-14a14 14 0 0 1 28 0M-13-12v7h10" fill="none" stroke="#1d1512" stroke-width="3"/></g><g class="who" transform="translate(510 224)"><path d="M-22 26q0-28 22-28t22 28Z" fill="#5b3b8a"/><circle cy="-15" r="13" fill="#c17a50"/><path d="M-13-15q-2-15 13-15t13 13q-14 1-18-6-2 6-8 8Z" fill="#2b1710"/><path d="M-14-14a14 14 0 0 1 28 0M-13-12v7h10" fill="none" stroke="#1d1512" stroke-width="3"/></g>
+<rect class="room" x="348" y="300" width="292" height="140"/><path d="M348 432h292v10H348Z" fill="#7d2110"/>
+<g class="who"><path d="M540 384h88v10h-88ZM550 394h8v40h-8ZM610 394h8v40h-8Z" fill="#7d2110"/><path d="M574 384v-30h44v30Z" fill="#1d1512"/></g>
+<g class="waves" fill="none" stroke="#e2492c" stroke-width="6" stroke-linecap="round"><path d="M484 366q12 16 0 32"/><path d="M500 354q20 28 0 56"/><path d="M516 342q28 40 0 80"/></g>
+<rect x="330" y="300" width="18" height="28" fill="#7d2110"/>
+<g class="gate"><rect x="328" y="328" width="22" height="112" fill="#1d1512"/><path d="M328 350h22M328 372h22M328 394h22M328 416h22" stroke="#5d4f49" stroke-width="3"/></g>
+<g class="lock"><path d="M470 364v-20a26 26 0 0 1 52 0v20" fill="none" stroke="#ffd23f" stroke-width="10"/><rect x="456" y="360" width="80" height="58" rx="10" fill="#ffd23f"/><path d="M496 380v18" stroke="#4a1409" stroke-width="10" stroke-linecap="round"/></g>
+<g class="rackbig"><path d="M40 168h160v248H40Z" fill="#1d1512"/><path d="M190 168h10v248h-10Z" fill="#000" opacity=".4"/><rect x="54" y="176" width="132" height="22" rx="3" fill="#3f4a55"/><path d="M64 187h58" stroke="#76838f" stroke-width="4" stroke-dasharray="5 5"/><circle cx="162" cy="187" r="4" fill="#ff8f73"/><circle cx="175" cy="187" r="4" fill="#ffd23f"/><rect x="54" y="206" width="132" height="22" rx="3" fill="#3f4a55"/><path d="M64 217h58" stroke="#76838f" stroke-width="4" stroke-dasharray="5 5"/><circle cx="162" cy="217" r="4" fill="#ff8f73"/><circle cx="175" cy="217" r="4" fill="#ffd23f"/><rect x="54" y="236" width="132" height="22" rx="3" fill="#3f4a55"/><path d="M64 247h58" stroke="#76838f" stroke-width="4" stroke-dasharray="5 5"/><circle cx="162" cy="247" r="4" fill="#ff8f73"/><circle cx="175" cy="247" r="4" fill="#ffd23f"/><rect x="54" y="266" width="132" height="22" rx="3" fill="#3f4a55"/><path d="M64 277h58" stroke="#76838f" stroke-width="4" stroke-dasharray="5 5"/><circle cx="162" cy="277" r="4" fill="#ff8f73"/><circle cx="175" cy="277" r="4" fill="#ffd23f"/><rect x="54" y="296" width="132" height="22" rx="3" fill="#3f4a55"/><path d="M64 307h58" stroke="#76838f" stroke-width="4" stroke-dasharray="5 5"/><circle cx="162" cy="307" r="4" fill="#ff8f73"/><circle cx="175" cy="307" r="4" fill="#ffd23f"/><rect x="54" y="326" width="132" height="22" rx="3" fill="#3f4a55"/><path d="M64 337h58" stroke="#76838f" stroke-width="4" stroke-dasharray="5 5"/><circle cx="162" cy="337" r="4" fill="#ff8f73"/><circle cx="175" cy="337" r="4" fill="#ffd23f"/><rect x="54" y="356" width="132" height="22" rx="3" fill="#3f4a55"/><path d="M64 367h58" stroke="#76838f" stroke-width="4" stroke-dasharray="5 5"/><circle cx="162" cy="367" r="4" fill="#ff8f73"/><circle cx="175" cy="367" r="4" fill="#ffd23f"/><rect x="54" y="386" width="132" height="22" rx="3" fill="#3f4a55"/><path d="M64 397h58" stroke="#76838f" stroke-width="4" stroke-dasharray="5 5"/><circle cx="162" cy="397" r="4" fill="#ff8f73"/><circle cx="175" cy="397" r="4" fill="#ffd23f"/><path d="M30 414h180v10H30Z" fill="#7d2110"/><circle cx="62" cy="430" r="11" fill="#1d1512"/><circle cx="178" cy="430" r="11" fill="#1d1512"/><text x="120" y="154" text-anchor="middle" font-size="19" font-weight="800" fill="#1d1512">The usual stack</text></g>
+<g class="small1"><rect x="0" y="348" width="84" height="64" rx="12" fill="#e2492c" stroke="#fff" stroke-width="5"/><path d="M22 374v12M35 364v32M49 370v20M62 376v8" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/><path d="M-6 412h96v9H-6Z" fill="#7d2110"/><circle cx="14" cy="430" r="9" fill="#1d1512"/><circle cx="70" cy="430" r="9" fill="#1d1512"/></g>
+</svg></div></section>
+<section class="band ans3"><div class="in"><h2>You asked three questions. Here are my answers.</h2>
+<div class="three">
+<article><p class="qq">How should we position Polymer?</p><h3>"The voice AI small enough to run on your own computers."</h3><p>Buyers do not shop for a small footprint. They want privacy at a price they can approve. Lead with that, and use your size as the reason it is finally possible.</p><div class="end2"><button type="button" data-to="s-fit">See where it fits</button></div></article>
+<article><p class="qq">Where is the greatest demand?</p><h3>Healthcare first, then regional banks and insurers.</h3><p>They take a lot of calls and worry about who hears them. Start in the cloud account they already own, then move into their building.</p><p style="font-size:15px">In a 2026 survey, 61% named security and compliance as an obstacle to wider AI voice use, and 51% named data control and privacy. <a href="https://telecomreseller.com/2026/10/09/ai-voice-adoption-tests-global-contact-center-security/">AVOXI and Metrigy</a>. The order of markets is my judgment.</p><div class="end2"><button type="button" data-to="compass">Test it yourself</button></div></article>
+<article><p class="qq">What might we be overlooking?</p><h3>Buyers will ask for the number, and who fixes it at 2 a.m.</h3><p>Deepgram and NVIDIA can also run privately, so "smaller" needs a figure anyone can check. And private software lives where you cannot see it, so installing, updating and supporting it is half the product.</p><div class="end2"><button type="button" data-to="s-calc">See what small saves</button></div></article>
+</div></div></section>
+<section class="band fit" id="s-fit"><div class="in"><h2>Polymer fits in the middle, and the rest can stay</h2><p class="lead">The buyer keeps their phone system, their records and their staff. Polymer is the one new piece.</p>
+<div class="flow">
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h12l6 15-8 6q5 11 14 15l6-8 14 7v10q0 6-8 6Q10 55 8 16q0-8 6-8Z" fill="var(--ink)"/></svg><h3>Their phone system</h3><p>Genesys, NICE, Five9 or whatever they use. They keep it.</p></div><span aria-hidden="true">&#8644;</span>
+<div class="me"><b>Runs in the customer's own cloud or building</b><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4v56M32 4v56M44 4v56M4 20h56M4 32h56M4 44h56" stroke="#ffd23f" stroke-width="4"/><rect x="12" y="12" width="40" height="40" rx="7" fill="#1d1512"/><path d="M22 29v6M29 23v18M36 26v12M43 30v4" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/></svg><h3>Polymer</h3><p>Hears the caller, works out the answer and speaks back. Small enough to live here instead of on someone else's cloud.</p></div><span aria-hidden="true">&#8644;</span>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 10h44v48H10Z" fill="var(--ink)"/><path d="M22 5h20v11H22Z" fill="var(--red)"/><path d="M19 27h26M19 37h26M19 47h16" stroke="var(--bg)" stroke-width="4"/></svg><h3>Their records and calendar</h3><p>Polymer looks up the account, books the visit and saves what happened.</p></div></div>
+<p class="human">When a call gets hard, Polymer hands it to a human agent along with everything said so far.</p><p class="human" style="font-weight:500"><b>One thing to check early.</b> Many phone systems are cloud services too, so the voice may still pass through one before it reaches Polymer. Ask every buyer where their phone system runs. The strongest privacy promise goes to buyers who run their own.</p></div></section>
+<style>
+.hero{overflow:hidden;background:var(--sky);padding:clamp(18px,3vw,36px) max(5vw,16px) 0}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.picks button{border:2px solid var(--ink);border-radius:12px;background:transparent;font-weight:700;padding:8px 10px;line-height:1.2}
+.picks button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#scene{display:block;overflow:visible;width:100%;max-width:1000px;margin:6px auto 0}
+#scene .off{opacity:.28}#scene g{transition:opacity .35s}
+#voice{fill:none;stroke:light-dark(#1d1512,#fff);stroke-width:7;stroke-linecap:round;stroke-dasharray:2 16;animation:go 1s linear infinite}
+@keyframes go{to{stroke-dashoffset:-18}}
+.places{background:light-dark(#8fb46a,#2c4424);color:light-dark(#17220d,#eef6e6);margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 16px;font-weight:700;font-size:15px;line-height:1.25}
+.places div{max-width:1000px;margin:auto;display:grid;grid-template-columns:32% 32% 36%;text-align:center}
+.places p{max-width:1000px;margin:8px auto 0;font-weight:500;font-size:14px;text-align:center}#cap2{font-size:18px;font-weight:700;margin-top:14px}
+.told{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,56px)}
+.told h2{color:var(--redink)}
+.bars{display:grid;gap:12px;margin-top:20px}.bars span{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.bars i{display:block;height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+.bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--red);transition:width .4s}
+.move{background:var(--sun);color:#1d1512;border-radius:16px;padding:22px 24px;align-self:start}.move p{margin-top:8px}.move h3{font-size:22px}
+.move p+h3{margin-top:18px;font-size:18px}
+@media(max-width:700px){.picks{grid-template-columns:1fr 1fr}.told{grid-template-columns:1fr}.places{font-size:13px}}
+</style>
+<section class="hero" style="padding-top:clamp(36px,5vw,64px)"><div class="in">
+<h2>Where does the caller's voice go?</h2>
+<p class="lead">Every contact center gives one of four answers. Tap each one and follow the call.</p>
+<div class="picks" id="picks" role="group" aria-label="Deployment options"></div>
+<svg id="scene" viewBox="0 0 900 400" role="img" aria-labelledby="scene-t"><title id="scene-t">A caller, the customer's building and an outside company's cloud, with the path of the call drawn between them</title>
+<path d="M-1500 320Q-600 250 0 300Q170 220 380 300T900 270Q1500 230 2400 300V400H-1500Z" fill="light-dark(#b9d59a,#24391f)"/>
+<path d="M-1500 340Q-600 372 0 345Q240 318 480 345T900 338Q1500 330 2400 345V401H-1500Z" fill="light-dark(#8fb46a,#2c4424)"/>
+<g id="vendor"><path d="M655 205a48 48 0 0 1 6-95 72 72 0 0 1 134-26 56 56 0 0 1 48 121Z" fill="light-dark(#fff,#48617c)"/><path d="M655 205a48 48 0 0 1-38-28q110 22 262-16a56 56 0 0 1-36 44Z" fill="light-dark(#dbe8f3,#3a516a)"/>
+<g class="rack" id="r-vendor"><rect x="690" y="108" width="36" height="74" rx="4"/><rect x="734" y="108" width="36" height="74" rx="4"/><rect x="778" y="108" width="36" height="74" rx="4"/><path d="M698 122h20M698 138h20M698 154h20M742 122h20M742 138h20M742 154h20M786 122h20M786 138h20M786 154h20"/></g></g>
+<g id="net"><g id="wire" fill="none" stroke-linecap="round"><path d="M560 262C640 262 640 176 706 164" stroke="#2b67b0" stroke-width="9"/></g><g id="cut" fill="none" stroke-linecap="round"><path d="M560 262C590 262 602 254 612 240M664 184Q684 168 706 164" stroke="#7b8894" stroke-width="9"/><path d="M618 188l42 46M660 188l-42 46" stroke="#d1321a" stroke-width="13"/></g><circle cx="770" cy="152" r="68" id="globe"/><g fill="none" stroke="#fff" stroke-width="4"><ellipse cx="770" cy="152" rx="30" ry="68"/><path d="M702 152h136M712 116q58 16 116 0M712 188q58-16 116 0M770 84v136"/></g></g><g id="own"><path d="M418 152V96M502 152V96" stroke="#1d1512" stroke-width="3"/><path d="M396 104a27 27 0 0 1 4-53 44 44 0 0 1 82-14 34 34 0 0 1 38 67Z" fill="#ffb39f"/><path d="M396 104a27 27 0 0 1-23-20q80 14 178-12a34 34 0 0 1-31 32Z" fill="#f08e76"/><g class="rack" id="r-own"><rect x="432" y="50" width="25" height="44" rx="3"/><rect x="463" y="50" width="25" height="44" rx="3"/><path d="M438 60h13M438 71h13M438 82h13M469 60h13M469 71h13M469 82h13"/></g></g>
+<g><path d="M570 350l46 8-20 8H352l-2-16Z" fill="#1d1512" opacity=".25"/><rect x="350" y="150" width="220" height="202" fill="#e2492c"/><path d="M526 150h44v202h-44Z" fill="#b9331a"/><rect x="342" y="142" width="236" height="14" rx="3" fill="#7d2110"/>
+<rect x="368" y="172" width="66" height="58" rx="4" fill="#ffe9b8"/><rect x="448" y="172" width="66" height="58" rx="4" fill="#ffe9b8"/>
+<g id="ag"><circle cx="401" cy="194" r="11" fill="#8a5237"/><path d="M382 230q0-24 19-24t19 24Z" fill="#23538a"/><path d="M389 194a12 12 0 0 1 24 0M390 196v6h9" fill="none" stroke="#1d1512" stroke-width="3"/><circle cx="481" cy="194" r="11" fill="#e0ab84"/><path d="M462 230q0-24 19-24t19 24Z" fill="#3d7d63"/><path d="M469 194a12 12 0 0 1 24 0M470 196v6h9" fill="none" stroke="#1d1512" stroke-width="3"/></g>
+<rect x="368" y="252" width="146" height="82" rx="4" fill="#4a1409"/><g class="rack" id="r-prem"><rect x="392" y="264" width="28" height="62" rx="3"/><rect x="427" y="264" width="28" height="62" rx="3"/><rect x="462" y="264" width="28" height="62" rx="3"/><path d="M399 277h14M399 292h14M399 307h14M434 277h14M434 292h14M434 307h14M469 277h14M469 292h14M469 307h14"/></g></g>
+<g><ellipse cx="136" cy="350" rx="60" ry="7" fill="#1d1512" opacity=".25"/><path id="shirt" d="M92 350q-4-98 44-98t44 98Z" fill="#ffd23f"/><path d="M140 252q42 4 40 98h-26q4-60-14-98Z" id="shirt2" fill="#e3b01f"/><rect x="127" y="230" width="18" height="28" fill="#a8643f"/><circle cx="136" cy="212" r="29" fill="#c17a50"/><path d="M106 212q-6-42 32-42 34 0 28 34-20-4-30-16-8 20-30 24Z" fill="#2b1710"/><path d="M160 300q26-34 8-76" stroke="#c17a50" stroke-width="14" fill="none" stroke-linecap="round"/><rect x="158" y="196" width="12" height="40" rx="5" fill="#1d1512" transform="rotate(-8 164 216)"/><g id="cap"><path d="M104 200q0-38 34-38t30 36Z" fill="#2f5238"/><path d="M98 202q34-16 72-6l-2 9q-36-6-68 4Z" fill="#1f3a27"/><path d="M108 290h20v18h-20Z" fill="#fff"/><path d="M112 296h12M112 302h8" stroke="#2f5238" stroke-width="2"/></g></g>
+<path id="fence" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linejoin="round"/><path id="voice"/></svg>
+</div>
+<div class="places"><div><span id="l1"></span><span>Your customer's building</span><span id="l3"></span></div><p id="cap2"></p><p>The dotted line is the voice. The yellow box is what your customer controls.</p></div>
+</section>
+<section class="band"><div class="in told" id="told" aria-live="polite"></div></section>
+
+<style>
+.foot-calc{background:var(--red);color:#fff}
+.foot-calc .small{color:#fff}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:28px}
+.calc label{display:block;font-weight:700;margin-bottom:22px}.calc label output{float:right;font-size:24px;line-height:1.1;font-weight:800;margin-left:10px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sun);cursor:pointer;display:block}
+.stack2{display:grid;gap:24px}.duel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,40px);align-items:end;border-bottom:12px solid #7d2110}.duel h3 b{display:block;font-size:clamp(54px,8vw,104px);line-height:.95;letter-spacing:-.04em}.duel>:last-child h3 b{color:var(--sun)}
+.pile{display:flex;gap:6px;margin-top:14px;align-items:end}.pile div{flex:1;max-width:130px;background:#1d1512;border-radius:8px 8px 0 0;padding:8px 7px 6px;display:grid;gap:4px}
+.pile i{height:13px;border-radius:3px;background:#3a2b25}.pile i.on{background:#ff9d85}.pile.p i.on{background:var(--sun)}
+.big{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+@media(max-width:700px){.calc{grid-template-columns:1fr}.pile i{height:11px}.pile div{padding:6px 4px 4px}.pile{gap:3px}}
+</style>
+<section class="band foot-calc" id="s-calc"><div class="in">
+<h2>Show the buyer what small saves</h2>
+<p class="lead">Your size is your best asset, so put a number on it. How many live calls can one graphics card handle? NVIDIA has published its own answer for a complete voice agent: 64 calls on three H100 cards, or about 21 per card. That is the number to beat.</p>
+<div class="calc"><div>
+<label for="calls">Calls at the busiest moment <output id="o-calls"></output><input type="range" id="calls" min="20" max="1000" step="10" value="250"></label>
+<label for="per">Polymer calls per card <output id="o-per"></output><input type="range" id="per" min="5" max="150" step="1" value="60"></label>
+<label for="cost">Cost of one card, installed <output id="o-cost"></output><input type="range" id="cost" min="10000" max="60000" step="1000" value="30000"></label>
+<p class="small">I do not have your real calls-per-card figure, so 60 is a placeholder. So is the card price. Slide in your own numbers.</p></div>
+<div class="stack2" aria-live="polite"><p class="big" id="verdict"></p>
+<div class="duel"><div><h3 id="n-them"></h3><div class="pile" id="p-them"></div></div>
+<div><h3 id="n-you"></h3><div class="pile p" id="p-you"></div></div></div>
+<p class="small">NVIDIA's test answered in 1.0 second at 64 calls, and faster than that up to 32. A fair comparison uses the same card, the same calls and the same wait time. <a href="https://perspectives.nvidia.com/nemotron-speech/task/faq/which-speech-models-run-voice-assistants-500-milliseconds/">See NVIDIA's figures</a></p></div></div>
+</div></section>
+
+<style>
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:30px}
+.quiz article{background:var(--blush);border-radius:28px 28px 28px 5px;padding:26px 24px}.quiz{align-items:start}
+.quiz h3{font-size:23px;min-height:3.8em}.ask{display:flex;gap:8px;margin-top:14px}
+.ask button{flex:1;border:2px solid var(--ink);background:none;border-radius:12px;font-weight:700}
+.ask button.hit{background:var(--ink);color:var(--bg)}
+.ans{margin-top:16px}.ans strong{font-size:22px;color:var(--redink);display:block}.ans p+p{margin-top:10px}
+@media(max-width:820px){.quiz{grid-template-columns:1fr}.quiz h3{min-height:0}}
+</style>
+<section class="band"><div class="in">
+<h2>Three beliefs that can sink the pitch</h2>
+<p class="lead">Private voice companies repeat these often. A sharp buyer will catch you. Guess before you look.</p>
+<div class="quiz" id="quiz"></div></div></section>
+
+<style>
+.talk{background:var(--sky)}.room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);margin-top:28px}
+.says{display:grid;gap:10px}.says button{text-align:left;border:0;border-radius:20px 20px 20px 4px;padding:14px 18px;background:light-dark(#fff,#24425f);font-weight:700;line-height:1.3}
+.says button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.reply{background:var(--red);color:#fff;border-radius:24px 24px 4px 24px;padding:24px 26px;font-size:clamp(20px,2.4vw,26px);line-height:1.3;font-weight:700}
+#vs{margin-top:34px;background:light-dark(#fff,#15110f);border-radius:20px;overflow:hidden}
+.vr{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--line)}.vr>*{padding:16px 22px}.vr h3{font-size:17px}
+.vr>:last-child{background:var(--blush)}.vh{border:0;font-size:20px}.vh b{background:var(--ink);color:var(--bg)}.vh>:last-child{background:var(--red);color:#fff}.vh span{background:var(--ink)}
+@media(max-width:700px){.vr{grid-template-columns:1fr 1fr}.vr h3{grid-column:1/-1;padding:14px 14px 0}.vr>p,.vr>b{padding:10px 14px 14px;font-size:15px}.vh span{display:none}.vh{font-size:17px}}
+.room dl{margin:20px 0 0;display:grid;gap:12px}.room dt{font-weight:800}.room dd{margin:0}
+@media(max-width:700px){.room{grid-template-columns:1fr}}
+</style>
+<section class="band talk"><div class="in"><h2>What the buyer says, and what you say back</h2>
+<p class="lead">Each line points to a different rival. Tap one to get your answer, then see exactly what each side offers.</p>
+<div class="room"><div class="says" id="says"></div><div id="reply" aria-live="polite"></div></div><div id="vs" aria-live="polite"></div></div></section>
+
+<style>
+.stairs{background:var(--blush);padding-bottom:0;overflow:hidden}
+.calls5{list-style:none;padding:0;margin-top:-20px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+.calls5 li{position:relative;padding:22px 18px 26px;min-height:calc(330px + var(--i)*58px);background:var(--c);color:var(--t)}
+.calls5 li::before{content:"";position:absolute;inset:0 0 auto;height:9px;background:#fff;opacity:.5}
+.calls5 h3{font-size:23px;line-height:1.12;font-weight:800;letter-spacing:-.01em}.calls5 p{margin-top:10px;font-size:16px;line-height:1.45}.calls5 p+p{font-weight:700}
+.calls5 svg{position:absolute;bottom:100%;right:14px;width:150px;display:block}
+@media(max-width:900px){.calls5{grid-template-columns:1fr;margin-top:28px;margin-right:calc(-1*max(5vw,16px))}.calls5 li{min-height:0;margin-left:calc((4 - var(--i))*13px);padding-right:max(5vw,16px)}.calls5 svg{display:none}}
+.end{background:var(--sun);color:#1d1512}.end button{border:0;background:#1d1512;color:#fff;border-radius:99px;padding:0 26px;font-weight:700;margin-top:20px}
+.endg{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}.end{overflow:hidden;padding-block:clamp(36px,5vw,64px)}.end h2{font-size:clamp(36px,5vw,60px)}.endg svg{width:100%;max-width:480px;margin:-90px 0 -190px auto;display:block}#spin{transform-origin:200px 200px;animation:seek 7s ease-in-out infinite}@keyframes seek{0%,100%{transform:rotate(38deg)}30%{transform:rotate(62deg)}60%{transform:rotate(20deg)}}
+@media(max-width:760px){.endg{grid-template-columns:1fr}.endg svg{margin:0 auto -200px}}
+</style>
+<section class="band stairs"><div class="in"><h2>Five product decisions I would make first</h2>
+<p class="lead">A small team gets one shot at focus. Each step makes the next one easier.</p>
+<ul class="calls5" id="five"></ul></div></section>
+<section class="band end"><div class="in endg"><div><h2>Now find your first market</h2><p class="lead">You know who you can reach better than any analyst does. Set that, and the compass will point.</p><button id="to-compass">Find your first market</button></div>
+<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="208" r="190" fill="#7d2110"/><circle cx="200" cy="200" r="190" fill="#e2492c"/><circle cx="200" cy="200" r="160" fill="#fff"/><path d="M200 52v24M200 324v24M52 200h24M324 200h24" stroke="#1d1512" stroke-width="9" stroke-linecap="round"/><g id="spin"><path d="M200 66l27 134h-54Z" fill="#e2492c"/><path d="M200 66l27 134h-27Z" fill="#b9331a"/><path d="M200 334l27-134h-54Z" fill="#cfc3bc"/></g><circle cx="200" cy="200" r="17" fill="#ffd23f" stroke="#1d1512" stroke-width="5"/></svg></div></section>
+</main>
+
+<main id="compass-view" role="tabpanel" aria-labelledby="t-compass" hidden>
+<style>
+.chead{background:var(--sky)}.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#dial{width:100%;max-width:600px;display:block;margin:auto}.chead h1{font-size:clamp(38px,5.4vw,70px);line-height:.98;letter-spacing:-.035em}#needle{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:200px 180px}
+#dial text{font:700 17px "Schibsted Grotesk",sans-serif;fill:var(--ink);text-anchor:middle}
+.sw{margin-top:20px}.sw p{font-weight:700}.seg{display:flex;gap:8px;margin-top:6px}
+.seg button{flex:1;border:2px solid var(--ink);background:none;border-radius:12px;font-weight:700;line-height:1.2;padding:6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rows{margin-top:24px}.row{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:4px 26px;padding:16px 0;border-top:2px solid var(--line);align-items:center}
+.row input{accent-color:var(--red)}.row label{font-size:14px;font-weight:500}.row label output{float:right;font-weight:800}
+.meter{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--red);transition:width .3s}
+.row h3 span{float:right;color:var(--redink)}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+<section class="band chead"><div class="in cgrid"><div><h1 id="pick-h"></h1><p class="lead" id="pick-p"></p><div id="sw"></div></div>
+<svg id="dial" viewBox="-20 10 440 335" role="img" aria-label="Compass pointing to the recommended first market"><circle cx="200" cy="180" r="118" fill="#7d2110"/><circle cx="200" cy="176" r="118" fill="#e2492c"/><circle cx="200" cy="176" r="98" fill="light-dark(#fff,#241b17)"/><g id="ticks"></g><g id="needle"><path d="M200 90l17 90h-34Z" fill="#e2492c"/><path d="M200 90l17 90h-17Z" fill="#b9331a"/><path d="M200 262l17-82h-34Z" fill="light-dark(#cfc3bc,#6b5c54)"/></g><circle cx="200" cy="180" r="11" fill="#ffd23f" stroke="#1d1512" stroke-width="3"/><g id="names"></g></svg></div></section>
+<section class="band"><div class="in"><h2>Set the needle with what you know</h2><p class="lead">0 is none and 3 is strong. Who you can already reach counts most, because a tiny team wins where a door is open. The starting positions are my guesses, so change them.</p><div class="rows" id="rows"></div></div></section>
+
+<style>
+.plan{background:var(--red);color:#fff}.plan blockquote{margin:18px 0 0;font-size:clamp(21px,2.8vw,30px);line-height:1.28;font-weight:700;max-width:34em}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:30px}.pg ul{padding-left:20px;margin-top:8px}.pg li{margin-top:8px}
+.warn{background:var(--sun);color:#1d1512;border-radius:14px;padding:16px 20px;margin-top:22px;max-width:none}
+.todo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}
+.todo>div{background:var(--blush);border-radius:18px;padding:22px}.todo h3{font-size:26px;margin-bottom:12px}.todo label{display:flex;gap:12px;padding:12px 0;border-top:2px solid light-dark(#f3c3b4,#5a3a30);cursor:pointer;line-height:1.4}
+.todo input{width:24px;height:24px;flex:none;accent-color:var(--red);margin:0}.todo input:checked+span{text-decoration:line-through;color:var(--soft)}
+@media(max-width:760px){.pg,.todo{grid-template-columns:1fr}}
+</style>
+<section class="band plan" id="plan" aria-live="polite"></section>
+<section class="band"><div class="in"><h2 id="todo-h"></h2><p class="lead">Tick these off as you go. Your ticks stay in this browser.</p><div class="todo" id="todo"></div></div></section>
+
+<style>
+.paper{background:var(--blush)}.jump{display:flex;gap:8px;overflow-x:auto;margin-top:22px;padding-bottom:6px}
+.jump button{flex:none;border:2px solid var(--ink);background:none;border-radius:99px;padding:0 18px;font-weight:700}.jump button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:22px}
+.doc{background:light-dark(#fff,#1d1512);border-radius:4px 22px 4px 4px;padding:20px 22px}.doc p{margin-top:6px;font-size:16px}
+.crux{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.3;margin-top:24px;max-width:36em}
+</style>
+<section class="band paper"><div class="in"><h2>The paperwork each market will ask for</h2><p class="lead">In plain words, so you never need to look it up. Check the details with a lawyer before you sign anything.</p><div class="jump" id="jump" role="group" aria-label="Choose a market"></div><p class="crux" id="crux"></p><div class="docs" id="docs"></div>
+<h3 style="margin-top:36px">And in every market</h3><p style="margin-top:6px">Tell callers they are being recorded, and tell them they are talking to an AI. In the United States, AI voices count as artificial voices under the robocall rules, so calls you place need the person's permission first. Answering calls is the simpler place to start.</p></div></section>
+<section class="band end"><div class="in"><h2>Now get it out the door</h2><p class="lead">You have a position and a market. The last step is knowing when Polymer is ready.</p><button id="to-launch">Plan the launch</button></div></section>
+</main>
+
+<main id="launch-view" role="tabpanel" aria-labelledby="t-launch" hidden>
+<style>
+.gates{background:var(--sun);color:#1d1512;padding-bottom:0;border-bottom:26px solid #4a1409}.gates h1{font-size:clamp(38px,5.4vw,70px);line-height:.98;letter-spacing:-.035em}
+.gates .lead{font-size:20px}.doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,28px);margin-top:32px;align-items:start;padding-bottom:18px}
+.doors button{border:0;background:none;padding:0;font-weight:800;font-size:clamp(13px,1.6vw,19px);line-height:1.2;display:grid;gap:10px;align-content:start}
+.doors svg{width:100%;display:block;overflow:visible}.doors button[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.leaf{transition:transform .5s;transform-origin:20px 0}.yes .leaf{transform:scaleX(.16)}.bot{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateX(5px)}}
+.gate1{background:#4a1409;color:#fff;padding-top:26px}.g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}.g2 h2{color:var(--sun)}
+.g2 .test{font-size:clamp(20px,2.4vw,27px);line-height:1.3;font-weight:700;margin-top:14px}.g2 dt{font-weight:800;color:var(--sun)}.g2 dd{margin:2px 0 16px}.g2 dl{margin:0}
+.done{border:0;background:var(--sun);color:#1d1512;border-radius:99px;padding:0 24px;font-weight:800;margin-top:20px}.done[aria-pressed=true]{background:#fff}
+.verd{margin-top:28px;border-top:3px solid var(--sun);padding-top:16px;font-size:20px;font-weight:700;max-width:none}
+.scope{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:0;margin-top:28px;border-radius:22px;overflow:hidden}.scope>div{padding:26px;background:var(--c);color:var(--t)}.scope h3{font-size:30px;font-weight:800}
+.scope ul{list-style:none;padding:0}.scope li{padding:11px 0;border-top:2px solid color-mix(in srgb,currentColor 25%,transparent);line-height:1.35}.scope li:first-child{border:0}.scope>:first-child li{font-weight:700}
+.briefb{background:var(--sky)}.bf{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(22px,4vw,56px);margin-top:28px;align-items:start}
+.bf label{display:block;font-weight:700;margin-bottom:14px}.bf input{display:block;width:100%;height:48px;margin-top:4px;border:2px solid var(--ink);border-radius:12px;background:light-dark(#fff,#15110f);color:var(--ink);font:500 17px "Schibsted Grotesk",sans-serif;padding:0 14px}
+.sheet{background:#fff;color:#1d1512;padding:clamp(22px,3vw,40px);box-shadow:10px 10px 0 #1d1512}.sheet h3{font-size:30px;font-weight:800;letter-spacing:-.02em;border-bottom:6px solid #e2492c;padding-bottom:12px}
+.sheet h4{margin:18px 0 2px;font-size:17px;color:#b9331a}.sheet p{max-width:none}.sheet mark{background:#ffd23f;color:#1d1512;padding:0 6px;border-radius:4px}
+.copy{border:0;background:var(--ink);color:var(--bg);border-radius:99px;padding:0 24px;font-weight:700;margin-top:24px}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}.week>div{background:var(--blush);border-radius:4px 22px 4px 4px;padding:20px 18px}.week h3{color:var(--redink)}.week b{display:block;font-size:20px;line-height:1.2;margin:4px 0 8px}
+.watch{background:var(--red);color:#fff}.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px);margin-top:26px}.w3>div{border-top:5px solid var(--sun);padding-top:14px}.w3 b{display:block;font-size:clamp(50px,7vw,88px);line-height:1;letter-spacing:-.04em;color:var(--sun)}.w3 h3{font-size:22px;margin-top:6px}.w3 p{margin-top:8px}
+@media(max-width:820px){.g2,.scope,.bf,.w3,.week{grid-template-columns:1fr}}
+</style>
+<section class="band gates"><div class="in"><h1>Launch when five doors are open.</h1><p class="lead">Do them in order. Each one has a test you either pass or you do not. Tap a door to see it.</p><div class="doors" id="doors"></div></div></section>
+<section class="band gate1" aria-live="polite"><div class="in"><div class="g2" id="gate"></div><p class="verd" id="verd"></p></div></section>
+<section class="band"><div class="in"><h2>The first Polymer, and nothing more</h2><p class="lead">A tiny team wins by finishing one thing. This is what I would put in the first version.</p><div class="scope" id="scope"></div></div></section>
+<section class="band briefb"><div class="in"><h2>Your launch on one page</h2><p class="lead">Fill in what only you know. The page writes itself, using the market you picked and the doors you have opened. Yellow means still missing.</p>
+<div class="bf"><div id="blanks"></div><div><div class="sheet" id="sheet"></div><button class="copy" id="copy" type="button">Copy the page</button></div></div></div></section>
+<section class="band"><div class="in"><h2>Launch week, one story a day</h2><p class="lead">You already have a waitlist. Spend the week giving it reasons to call you.</p><div class="week" id="week"></div></div></section>
+<section class="band watch"><div class="in"><h2>Three numbers to watch for the first month</h2><p class="lead">The targets are my starting suggestions. Set your own, then hold to them.</p><div class="w3">
+<div><b>8 in 10</b><h3>installs finish without your help</h3><p>Below that, stop selling and fix the setup. You cannot be on every call.</p></div>
+<div><b>1 in 2</b><h3>calls finish without a human</h3><p>Below that, narrow the kind of call you take on before adding anything new.</p></div>
+<div><b>1 in 3</b><h3>trials turn into a yearly contract</h3><p>Below that, the price or the market is wrong. Go back to First market and look again.</p></div></div></div></section>
+</main>
+<style>.gl{background:var(--blush);padding:32px max(5vw,16px)}.gl dl{columns:3 280px;column-gap:36px;margin:14px 0 0;font-size:15px}.gl div div{break-inside:avoid;padding:5px 0}.gl dt{font-weight:800;display:inline}.gl dd{display:inline;margin:0}</style>
+<section class="gl"><div class="in"><h3>Every short form, spelled out</h3><dl><div><dt>AI:</dt> <dd>artificial intelligence</dd></div><div><dt>BAA:</dt> <dd>Business Associate Agreement, a health privacy contract</dd></div><div><dt>BYOC:</dt> <dd>bring your own cloud</dd></div><div><dt>CJIS:</dt> <dd>Criminal Justice Information Services</dd></div><div><dt>FedRAMP:</dt> <dd>Federal Risk and Authorization Management Program</dd></div><div><dt>FISMA:</dt> <dd>Federal Information Security Modernization Act</dd></div><div><dt>GDPR:</dt> <dd>General Data Protection Regulation</dd></div><div><dt>GLBA:</dt> <dd>Gramm-Leach-Bliley Act</dd></div><div><dt>GovRAMP:</dt> <dd>Government Risk and Authorization Management Program</dd></div><div><dt>HHS:</dt> <dd>United States Department of Health and Human Services</dd></div><div><dt>HIPAA:</dt> <dd>Health Insurance Portability and Accountability Act</dd></div><div><dt>ISO:</dt> <dd>International Organization for Standardization</dd></div><div><dt>PCI DSS:</dt> <dd>Payment Card Industry Data Security Standard</dd></div><div><dt>SOC 2:</dt> <dd>System and Organization Controls 2</dd></div></dl><p class="small" style="margin-top:10px">Genesys, NICE, NVIDIA, PolyAI and AVOXI are company names. H100 is the name of an NVIDIA graphics card.</p></div></section>
+<style>footer{padding:30px max(5vw,16px) 40px;font-size:14px;color:var(--soft)}footer p{max-width:90ch;margin-top:8px}</style>
+<footer><div class="in"><p style="color:var(--ink);font-size:16px;font-weight:700">Prepared by Francis Kurupacheril, 453 Labs</p><p>Built from public sources, December 2026. Market scores and the control, speed and hardware bars are personal judgment, not measurements. This is not legal advice.</p>
+<p>Sources: <a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/cloud-computing">HHS on HIPAA and cloud</a>, <a href="https://cdn.openai.com/osa/hipaa-endpoints.pdf">OpenAI's HIPAA list</a>, <a href="https://developers.openai.com/api/docs/guides/data-residency">OpenAI data residency</a>, <a href="https://fedramp.gov/legacy/playbook/agency/authorization/sponsoring">FedRAMP on private cloud</a>, <a href="https://developers.deepgram.com/docs/on-prem-deployment-environments">Deepgram self-hosting</a>, <a href="https://build.nvidia.com/nvidia/nemotron-voice-agent">NVIDIA voice agent</a>. Rivals, checked December 2026: <a href="https://deepgram.com/blog/deepgram-voice-agent-amazon-sagemaker-ai.md">Deepgram in a customer's Amazon account</a>, <a href="https://www.forasoft.com/blog/article/openai-realtime-api-pricing">OpenAI prices</a>, <a href="https://www.retellai.com/comparisons/retell-vs-vapi">Vapi and Retell, from Retell</a>, <a href="https://trillet.ai/blogs/polyai-alternatives">PolyAI, from a rival</a>, <a href="https://www.parloa.com/knowledge-hub/on-premise-ai-customer-service-platforms/">Parloa on hosting</a>, <a href="https://www.sobot.io/writing/top-10-genesys-alternatives-for-contact-centers-in-2026/">contact center prices, from a rival</a>. Polymer details come from <a href="https://www.varaie.com/">VarAI's own site</a>.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), html=(i,h)=>$(i).innerHTML=h;
+const OPT=[
+{n:'Outside cloud',t:'The voice leaves the building',d:'The call runs on another company\'s computers. It is the quickest way to start, and for many businesses it is the right choice. The recording sits with someone else, so the customer has to trust a contract.',b:[25,95,5],who:'Small and mid-size companies with everyday calls.',m:'Let this one go',mt:'The giants are cheap and good here. Every hour spent on this buyer is an hour taken from one who needs you.',v:'M172 222C240 130 300 215 400 205S600 40 748 120',f:'M335 134H585V360H335Z',on:'vendor'},
+{n:'Customer\'s own cloud',t:'The voice stays in an account they own',d:'Polymer runs inside the customer\'s own Amazon, Microsoft or Google account. They hold the keys, the recordings and the off switch. Nobody has to buy a server. This is often called bring your own cloud (BYOC).',b:[70,75,25],who:'Banks, insurers and health companies that already moved to the cloud.',m:'Start here',mt:'You get the privacy story without waiting for hardware to arrive. The same package can move into their building later.',v:'M172 222C240 130 300 215 400 205S462 140 460 98',f:'M335 14H585V360H335Z',on:'own'},
+{n:'Own servers, with internet',t:'The voice never leaves the building',d:'Everything runs on machines the customer owns, in a room they can lock. The building still has internet, so the public can call in and Polymer can be updated remotely. Human agents work alongside the AI. It has always been slow and expensive, mostly because voice AI needs a lot of hardware.',b:[90,35,85],who:'Hospitals, banks and public agencies that kept their own data centers.',m:'Win here with size',mt:'If Polymer needs a fraction of the hardware, a project that needed a budget committee can become one a department approves.',v:'M172 222C240 130 300 215 400 205S450 230 441 285',f:'M335 134H585V360H335Z',on:'prem'},
+{n:'Own servers, no internet',t:'Nothing gets in or out',d:'These are also the customer\'s own servers, with one difference: they have no internet connection. Human agents still work here and still take calls. Calls travel on the organization\'s own private phone lines, so this suits internal help desks and secure sites more than public hotlines.',b:[100,10,90],who:'Defense, intelligence and critical infrastructure.',m:'Keep it for later',mt:'Few rivals can do it, but updates arrive by hand and sales are slow. Go in with a partner who already holds the contract.',v:'M172 222C240 130 300 215 400 205S450 230 441 285',f:'M62 134H585V366H62Z',on:'prem'}];
+const Q=[
+{q:'"Hospitals can\'t legally use cloud voice AI."',a:'United States health rules allow it. The hospital and the cloud company sign a privacy contract called a Business Associate Agreement (BAA). OpenAI even lists its live voice service as eligible.',s:'Say instead: "You can use the cloud. With us, your patients\' voices never have to leave, and that is one less outside company to vet."'},
+{q:'"American voice companies can\'t keep European calls in Europe."',a:'Some can. OpenAI stores and processes voice inside Europe for eligible customers.',s:'Say instead: "They can keep it in Europe. We can keep it in your own building, under your own keys."'},
+{q:'"You need FedRAMP before you can sell to government."',a:'The Federal Risk and Authorization Management Program (FedRAMP) covers shared cloud services. It does not apply to private deployments. The agency still has to approve its own system, which takes work, but you can skip the step that stops most startups.',s:'This is good news for you. Software that runs on the agency\'s own machines takes a different road from the cloud giants.'}];
+const R=[
+{q:'"We already have Genesys. Or NICE. Or Five9."',r:'"Keep it. We plug in underneath, and your team changes nothing."',w:'They own the phone system and the relationship, and they are adding their own AI.',c:'Never ask a buyer to replace their phone system. Work with one of these first, and work with it very well.'},
+{q:'"Why wouldn\'t we just use OpenAI?"',r:'"If their cloud works for you, use it. Call us when your security team says the voice has to stay on your machines."',w:'Superb voice, a huge budget and prices that keep falling. They will sign a health privacy contract too.',c:'You will not win on how the voice sounds. Win on where it runs and what a busy month costs.'},
+{q:'"PolyAI or Parloa will do it all for us."',r:'"They run it for you. We hand you something you own and control."',w:'Finished voice agents with a team to set them up. Good for buyers who want it handled.',c:'Buyers will ask who sets yours up. Have a named partner ready, because a tiny team cannot be the help desk.'},
+{q:'"Our engineers will build it on Vapi or Retell."',r:'"Great for a first version. When security asks where the calls live, bring us in."',w:'Fast, flexible kits that developers love.',c:'Those engineers may be your best way in. Make Polymer easy to try in an afternoon.'},
+{q:'"Deepgram and NVIDIA already run on our own servers."',r:'"Put us on the same server with the same calls. Then count how many each one handles."',w:'These are your real rivals. Both can be run privately today.',c:'This is where the calls-per-card number wins or loses the deal. If you cannot beat them here, fix that before anything else.'}];
+const VS=[["Genesys, NICE and Five9", "A complete contact center: phone lines, call routing, screens for human agents, reports, and their own AI voice agents.", "Just the voice AI. It answers the call, works out what the caller needs and speaks back.", "Mostly in their cloud. NICE also owns Cognigy, which can run on the customer's own servers.", "In the customer's own cloud account or on their own servers.", "None. Their cloud does the work.", "A small server or a small cloud rental. That is the trade for keeping the voice private.", "Usually a monthly fee for each human agent, plus AI use. One 2026 comparison lists about $110 to $120 per agent.", "Not public yet. I would charge one flat yearly price, so a busy month never costs more."], ["OpenAI", "A voice engine that developers build on. One large model listens, thinks and speaks.", "The same kind of engine, built differently. Many small expert models share the work, and a router picks the right one at each moment.", "In OpenAI's or Microsoft's cloud. It can stay inside Europe, but it cannot run on the customer's own servers.", "In the customer's own cloud account or on their own servers.", "None.", "A small server or a small cloud rental.", "By use. One live voice service costs 5 cents a minute, and the model that does the thinking is extra.", "Not public yet. I would charge one flat yearly price, so a busy month never costs more."], ["PolyAI and Parloa", "PolyAI designs, builds and runs the voice agent for the customer. Parloa gives the customer's team tools to build and manage their own.", "The engine, not a finished service. You or a partner still set up the calls.", "Hosted for the customer. PolyAI describes using Amazon's cloud. Parloa can keep data in a chosen region, such as Europe.", "In the customer's own cloud account or on their own servers.", "None.", "A small server or a small cloud rental.", "A custom quote. Neither lists a price for the full service.", "Not public yet. I would charge one flat yearly price, so a busy month never costs more."], ["Vapi and Retell", "Toolkits that join separate parts for listening, thinking and speaking into one phone agent.", "One engine from one company, so there are fewer parts to join and fewer companies hearing the call.", "In their cloud. Bland, a similar company, also sells a version for the customer's own servers.", "In the customer's own cloud account or on their own servers.", "None.", "A small server or a small cloud rental.", "By the minute. Vapi charges 5 cents plus the cost of each part. Retell runs from 7 to 31 cents.", "Not public yet. I would charge one flat yearly price, so a busy month never costs more."], ["Deepgram and NVIDIA", "Deepgram sells separate models for listening, thinking and speaking as one package. NVIDIA offers open models and a plan for putting them together.", "One speech-to-speech engine designed from the start to need less hardware and less power.", "In the customer's own cloud account or on their own servers, just like Polymer. In November 2026 Deepgram put its whole voice agent inside a customer's Amazon account.", "The same places. Privacy alone will not set you apart here.", "NVIDIA's test used three H100 cards for 64 calls. Deepgram asks for two cards for the speaking part alone.", "Fewer cards. Put your real number here, because this row decides the deal.", "Deepgram uses a contract for private use. With NVIDIA, the customer mainly pays for the cards and the people to run them.", "Not public yet. I would charge one flat yearly price, so a busy month never costs more."]];
+const F=[
+['Publish the calls-per-card number','Test on a common card, with real accents and background noise. Let anyone repeat it.','It turns your best advantage into something a buyer can check.'],
+['Ship for the customer\'s cloud first','Build one package. It runs in their cloud today and in their building later.','You sell sooner, with no hardware to wait for.'],
+['Connect to one phone system','Pick the one your first customer already uses. Transfers to a human must be flawless.','Phone connections break more projects than the AI does.'],
+['Give the customer a full record','What was said, what the AI did and why, kept where only they can see it.','It answers the security team before they ask.'],
+['Run it without seeing the calls','Install, update and fix Polymer without ever hearing a customer.','This is the hardest part of private software, and the reason to trust you.']];
+const V=[
+{k:'health',n:'Healthcare',s:'Healthcare',pull:3,why:'High call volume and worried security teams.',say:'Your patients\' voices stay on computers you control, and it runs on hardware you can afford.',moves:['Pick one kind of call, such as scheduling or benefits questions.','Find one or two clinics or health companies buried in calls.','Have the privacy contract ready before the first meeting.'],no:['Anything that gives medical advice.','Large hospital systems as your first customer. They are slow.'],plan:[['Choose one type of call and one type of clinic','Get a privacy contract template from a health lawyer'],['Sign one partner for a small paid trial','Connect to the phone system they already use'],['Measure how many calls finish without a human','Turn the result into one public reference']],crux:'Have the Business Associate Agreement (BAA) ready before the first meeting. Nothing moves without an answer on it.',docs:[['Health Insurance Portability and Accountability Act (HIPAA)','The United States patient privacy law. It decides who may see or hear patient information, and how it must be protected.'],['Business Associate Agreement (BAA)','A privacy contract you sign if you can touch patient information. If Polymer runs fully on their machines and you never see calls, you may not need one. Expect to be asked anyway.'],['System and Organization Controls (SOC 2) report','An outside auditor checks your security. The version big buyers want watches you over several months, so start early.'],['Promise not to learn from calls','A line in the contract saying their calls never train your AI, and when recordings are deleted.']]},
+{k:'fin',n:'Banks and insurance',s:'Finance',pull:2.5,why:'Real budgets, heavy call volume and strict reviews.',say:'Modern voice for your customers, inside your own cloud, with a record of every word.',moves:['Go to credit unions, regional banks and mid-size insurers.','Start with simple calls such as balances or claim status.','Lead with the record of what the AI said and did.'],no:['The biggest banks first. Their reviews can outlast your cash.','Taking card numbers by voice in the first version.'],plan:[['List twenty regional banks or insurers you can reach','Begin the System and Organization Controls (SOC 2) audit'],['Sign one for a trial on a single type of call','Pass their vendor security review'],['Report calls handled and time saved','Turn the answers into a reusable security pack']],crux:'Start with regional players. The vendor review is the real sales process, so prepare for it like a product launch.',docs:[['System and Organization Controls (SOC 2) report','The security audit banks expect before they take you seriously.'],['Gramm-Leach-Bliley Act (GLBA)','The United States law on protecting people\'s financial information. The bank must follow it, so it passes the duty to you.'],['Payment Card Industry Data Security Standard (PCI DSS)','Rules for card numbers. They apply the moment a caller reads one aloud. The easy way out is to send that step to the keypad.'],['Vendor risk review','A long questionnaire about security, insurance and what happens if you go out of business. Small companies get asked the last one a lot.'],['Record of AI decisions','Banks must be able to explain what the AI said and why.']]},
+{k:'gov',n:'Government',s:'Government',pull:1.5,why:'Strong need for private systems, with slow buying.',say:'It runs on your machines, inside your network, and your calls stay there.',moves:['Team up with a contractor that already sells to the agency.','Look at cities, counties and states before federal.','Offer a small internal help desk as the first project.'],no:['Selling to federal agencies alone.','Counting on this money in your first year.'],plan:[['Name three contractors who could bring you in','Ask one agency how it approves on-site software'],['Agree on a small funded trial with a partner','Show it running with no internet'],['Finish the trial and get a written reference','Decide if this is your first market or your third']],crux:'If the agency runs Polymer on its own machines, you need the agency\'s approval and not a Federal Risk and Authorization Management Program (FedRAMP) certificate.',docs:[['Authority to operate','The agency\'s formal yes. Its security team checks your software as part of its own system.'],['Federal Information Security Modernization Act (FISMA)','The law behind that check. It covers every federal system, whether or not it is in the cloud.'],['Federal Risk and Authorization Management Program (FedRAMP)','Only for shared cloud services. You need it if you host Polymer for agencies yourself. The Government Risk and Authorization Management Program (GovRAMP) is the similar program for states.'],['Criminal Justice Information Services (CJIS) policy','Federal Bureau of Investigation security rules for anything that touches police or criminal records.'],['Defense extras','Tighter settings, and sometimes only American citizens may work on the system.']]},
+{k:'eu',n:'Europe',s:'Europe',pull:2,why:'Strong demand for control, but far from home.',say:'Your calls stay in your country, in your building and under your keys.',moves:['Choose one country. Germany is the clearest demand.','Find a local partner to sell and support it.','Test the local language on real calls early.'],no:['Claiming American companies cannot keep data in Europe. Some can.','Launching in several countries at once.'],plan:[['Pick one country and one industry','Test voice quality in that language'],['Sign one local partner','Agree on one trial customer through them'],['Run the trial in the country','Publish a local reference']],crux:'In Germany, ask about the works council in the first meeting. Employee representatives can hold up tools that monitor calls.',docs:[['General Data Protection Regulation (GDPR)','Europe\'s privacy law. A caller\'s voice counts as personal information.'],['Data processing agreement','The contract that says what you may do with their data. Buyers want a clear line that you will not train on it.'],['European Union Artificial Intelligence Act','New rules for AI. The basic one for you is to tell callers they are speaking to an AI.'],['International Organization for Standardization (ISO) 27001','A security certificate European buyers often ask for in place of a SOC 2 report.'],['Works council approval','In Germany, staff representatives usually have a say in systems that can monitor employees.']]},
+{k:'bpo',n:'Call center companies',s:'Outsourcers',pull:2,why:'One deal can open many clients, at their pace.',say:'Offer your clients private voice AI under your own name.',moves:['Look for ones that serve health or finance clients.','Offer to share revenue instead of selling licenses.','Prove it with one of their clients first.'],no:['Going around them to their clients.','Expecting quick money. You wait on two companies.'],plan:[['List five that serve regulated clients','Draft a simple revenue share'],['Win one that brings a real client to the trial','Let them put their name on it'],['Finish the trial and split the first revenue','Decide if this is a market or a sales channel']],crux:'You inherit the rules of every client they serve. Pick a partner whose clients are all in one industry.',docs:[['Their clients\' rules','If the client is a hospital, health rules apply to you too. If it is a bank, bank rules do.'],['System and Organization Controls (SOC 2) report','Needed before they let you near a client.'],['Payment Card Industry Data Security Standard (PCI DSS)','Card payments are common in call centers, so expect this one.'],['Subcontractor approval','Many clients must agree in writing before a new company handles their calls. Allow time for it.']]}];
+const G=[
+{n:'The number',by:'By day 30',t:'One graphics card carries at least twice as many calls as the 21 in NVIDIA\'s published setup, and still replies in under a second.',h:'Same card, noisy calls and real accents. Write down every step so a stranger can repeat it.',m:'Fix the engine first. Until this is true, small is only a claim.'},
+{n:'The install',by:'By day 45',t:'A customer\'s engineer sets it up in their own cloud in one day, using only your instructions.',h:'Sit beside them and stay silent. Every question they ask is a line missing from your instructions.',m:'Do not sign a second customer. You would be doing two installs by hand.'},
+{n:'The first yes',by:'By day 60',t:'One customer pays for a trial, and has agreed in writing what a good result looks like.',h:'Pick one kind of call. Agree on the one number that decides it. Charge something, even a small amount.',m:'Go back to First market. A free trial that nobody will pay for is a no.'},
+{n:'The proof',by:'By day 90',t:'Two weeks of live calls, every hard call reaches a human with the details, and the customer lets you use their name.',h:'Read the written record of every call in the first few days. Fix the most common failure first.',m:'Extend the trial. A launch without a named customer is easy to ignore.'},
+{n:'The 2 a.m. fix',by:'Before launch',t:'You find and fix a fault in a customer\'s system without ever hearing a call.',h:'Break it on purpose. Use only health signals such as load, errors and reply time.',m:'Wait. The first outage would undo the launch.'}];
+const SCO=[['Ship now','#ffd23f','#1d1512',['One kind of call, handled from start to finish','The customer\'s own cloud, whichever one your first customer uses','One phone system, connected properly','A clean handoff to a human, with a summary','A written record of every call, kept by the customer','Health signals you can see without hearing a call']],
+['Later','#ffb39f','#1d1512',['Servers in the customer\'s building','A second language','A second phone system','A screen for non-engineers to change how calls go','Sites with no internet']],
+['Say no','#4a1409','#fff',['Replacing the customer\'s phone system','Sales calls that Polymer places itself','A special version for one customer','Promising a certificate you do not hold']]];
+const BL=[['call','The kind of call you will handle','scheduling an appointment'],['per','Live calls on one graphics card','your tested number'],['speed','How fast it replies','for example 0.7 seconds'],['lang','Languages ready today','for example English and Spanish'],['phone','First phone system you connect to','for example Genesys'],['price','Price for one year','one flat price']];
+const WK=[['Monday','The customer','Your first customer tells the story in their own words, with their name on it.'],['Tuesday','The number','Publish the test, the card, the calls and the steps. Invite anyone to repeat it.'],['Wednesday','The try-it kit','Let an engineer run Polymer in their own cloud in an afternoon.'],['Thursday','The partner','Announce who sets it up and supports it, so buyers know they are not alone.'],['Friday','The phone','You call the waitlist yourself. Start with the ones in your first market.']];
+const S=[['access','People you can reach'],['comp','Paperwork ready'],['pain','How badly they need privacy']];
+let st={opt:1,say:4,guess:{},doc:'health',calls:250,per:60,cost:30000,footprint:'no',runway:'ok',v:Object.fromEntries(V.map(x=>[x.k,{access:1,comp:1,pain:x.k==='bpo'?2:3}])),checks:{},gates:[0,0,0,0,0],gate:0,b:{}};
+const save=()=>{try{localStorage.setItem('polymer-v2',JSON.stringify(st))}catch(e){}};
+const pressed=(box,i)=>[...$(box).children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+const btns=(box,arr,fn)=>{html(box,arr.map(t=>`<button type="button">${t}</button>`).join(''));[...$(box).children].forEach((b,i)=>b.onclick=()=>fn(i))};
+
+const opt=i=>{st.opt=i;save();const o=OPT[i];pressed('picks',i);$('voice').setAttribute('d',o.v);$('fence').setAttribute('d',o.f);
+ $('vendor').setAttribute('class',o.on==='vendor'?'':'off');$('own').setAttribute('class',o.on==='own'?'':'off');
+ for(const r of['vendor','own','prem']){const g=$('r-'+r),l=r===o.on;g.setAttribute('fill',l?'#1d1512':'#6f7d8a');g.setAttribute('stroke',l?'#ffd23f':'#c3ced8');g.setAttribute('stroke-width',l?4:2)}
+ const net=i>1,cut=i===3;$('net').style.display=net?'':'none';$('wire').style.display=cut?'none':'';$('cut').style.display=cut?'':'none';$('globe').setAttribute('fill',cut?'#8d99a4':'#2b67b0');
+ for(const c of['vendor','own'])$(c).style.display=net?'none':'';$('cap').style.display=cut?'':'none';$('shirt').setAttribute('fill',cut?'#4d7a57':'#ffd23f');$('shirt2').setAttribute('fill',cut?'#365c40':'#e3b01f');
+ $('l1').textContent=cut?'A staff member':'A member of the public';$('l3').textContent=cut?'The internet: cut off':net?'The internet: connected':'An outside company\'s cloud';
+ $('cap2').textContent=['The voice leaves the box and lands on someone else\'s computers.','The voice goes to the cloud, but it is the customer\'s own cloud.','Anyone can call in. The voice is handled inside, and the building is online.','Only staff can call. Everyone is inside the box, and the internet is unplugged.'][i];
+ $('scene-t').textContent=o.n+': '+o.t;
+ html('told',`<div><h2>${o.t}</h2><p class="lead">${o.d}</p><div class="bars">${['Customer\'s control','Speed to start','Hardware to buy'].map((n,j)=>`<div><span>${n}<b>${o.b[j]>65?'High':o.b[j]>30?'Medium':'Low'}</b></span><i style="--w:${o.b[j]}%"></i></div>`).join('')}</div></div><div class="move"><h3>${o.m}</h3><p>${o.mt}</p><h3>Who picks this</h3><p>${o.who}</p></div>`)};
+const usd=n=>'$'+n.toLocaleString('en-US');
+const pile=(id,n)=>{const m=Math.min(n,48);html(id,Array.from({length:Math.ceil(m/12)},(_,k)=>'<div>'+Array.from({length:12},(_,j)=>`<i${k*12+12-j<=m?' class="on"':''}></i>`).join('')+'</div>').join(''))};
+const calc=()=>{const a=Math.ceil(st.calls/64)*3,b=Math.ceil(st.calls/st.per),d=a-b;$('o-calls').textContent=st.calls;$('o-per').textContent=st.per;$('o-cost').textContent=usd(st.cost);
+ $('verdict').textContent=d>0?`At ${st.per} calls a card, you need ${d} fewer and save about ${usd(d*st.cost)}`:d===0?'A tie. That will not win a deal.':`${-d} more ${d<-1?'cards':'card'}. The size story falls apart here.`;
+ const nm=(n,t)=>`<b>${n}</b>${n>1?'cards':'card'} with ${t}${n>48?' (first 48 drawn)':''}`;html('n-them',nm(a,"NVIDIA's published setup"));html('n-you',nm(b,'Polymer'));pile('p-them',a);pile('p-you',b)};
+const quiz=()=>{html('quiz',Q.map((q,i)=>`<article><h3>${q.q}</h3><div class="ask"><button type="button" data-g="1">True</button><button type="button" data-g="0">False</button></div><div class="ans" aria-live="polite" ${st.guess[i]==null?'hidden':''}><p><strong></strong>${q.a}</p><p>${q.s}</p></div></article>`).join(''));
+ [...$('quiz').children].forEach((el,i)=>{const show=()=>{const g=st.guess[i];if(g==null)return;el.querySelector('.ans').hidden=false;el.querySelector('strong').textContent=g==0?'Right, it is false.':'It is false.';el.querySelectorAll('button').forEach(b=>b.classList.toggle('hit',b.dataset.g==g))};el.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.guess[i]=b.dataset.g;save();show()});show()})};
+const say=i=>{st.say=i;save();pressed('says',i);const r=R[i];html('reply',`<p class="reply">${r.r}</p><dl><div><dt>What they are good at</dt><dd>${r.w}</dd></div><div><dt>Watch out</dt><dd>${r.c}</dd></div></dl>`);const x=VS[i];html('vs',`<div class="vr vh"><span></span><b>${x[0]}</b><b>Polymer</b></div>`+['What it is','Where it runs','Hardware the customer needs','How they pay'].map((l,j)=>`<div class="vr"><h3>${l}</h3><p>${x[1+j*2]}</p><p>${x[2+j*2]}</p></div>`).join(''))};
+
+const score=x=>{const s=st.v[x.k];return x.pull+s.access*1.3+s.comp*.8+s.pain};
+const best=()=>{const r=[...V].sort((a,b)=>score(b)-score(a));return st.runway==='short'&&r[0].k==='gov'?{p:r[1],gov:true}:{p:r[0]}};
+const A=V.map((x,i)=>i*72);let last;
+const north=()=>{const {p,gov}=best(),i=V.indexOf(p);
+ $('pick-h').textContent=`Start with ${p.k==='eu'?p.n:p.n.toLowerCase()}`;$('pick-p').textContent=p.why+(gov?' Government scored higher, but it pays too slowly for a short runway.':'');
+ $('needle').style.transform=`rotate(${A[i]}deg)`;
+ html('names',V.map((x,j)=>{const a=(A[j]-90)*Math.PI/180;return `<text x="${200+Math.cos(a)*(j===1||j===4?184:165)}" y="${184+Math.sin(a)*150}" ${j===i?'style="fill:var(--redink)"':''}>${x.s}</text>`}).join(''));
+ V.forEach(x=>{$('m-'+x.k).style.width=score(x)/12.3*100+'%';$('s-'+x.k).textContent=score(x).toFixed(1);S.forEach(([f])=>$(`o-${x.k}-${f}`).textContent=st.v[x.k][f])});
+ let w='';if(st.footprint==='no')w+='<p class="warn"><b>Turn small into proof.</b> You have the technology. Now get one real installation in this market and publish what it needed to run.</p>';if(st.runway==='short')w+='<p class="warn"><b>Cash is short.</b> Take the smallest customer who can say yes this quarter. One trial, one reference.</p>';
+ html('plan',`<div class="in"><h2>How to open the door</h2><blockquote>"${p.say}"</blockquote>${w}<div class="pg"><div><h3>Do this</h3><ul>${p.moves.map(m=>`<li>${m}</li>`).join('')}</ul></div><div><h3>Leave this alone</h3><ul>${p.no.map(m=>`<li>${m}</li>`).join('')}</ul></div></div></div>`);
+ if(last!==p.k){last=p.k;sheet();$('todo-h').textContent='Your first 90 days in '+(p.k==='eu'?p.n:p.k==='bpo'?'the call center business':p.n.toLowerCase());
+ html('todo',p.plan.map((g,a)=>`<div><h3>By day ${(a+1)*30}</h3>${g.map((t,b)=>`<label><input type="checkbox" id="c-${p.k}-${a}${b}" ${st.checks[p.k+a+b]?'checked':''}><span>${t}</span></label>`).join('')}</div>`).join(''));
+ p.plan.forEach((g,a)=>g.forEach((t,b)=>$(`c-${p.k}-${a}${b}`).onchange=e=>{st.checks[p.k+a+b]=e.target.checked;save()}));doc(i)}};
+const doc=i=>{st.doc=V[i].k;pressed('jump',i);$('crux').textContent=V[i].crux;html('docs',V[i].docs.map(d=>`<div class="doc"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join(''))};
+const SW=[['footprint','Is a customer running Polymer privately today?',[['no','Not yet'],['yes','Yes']]],['runway','How long does your cash last?',[['short','Under a year'],['ok','Longer']]]];
+const sw=()=>{html('sw',SW.map(([k,q,o])=>`<div class="sw"><p>${q}</p><div class="seg">${o.map(([v,l])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${l}</button>`).join('')}</div></div>`).join(''));$('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v;save();$('sw').querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(c=>c.setAttribute('aria-pressed',c===b));north()})};
+const rows=()=>{html('rows',V.map(x=>`<div class="row"><div><h3>${x.n}<span id="s-${x.k}"></span></h3><div class="meter"><i id="m-${x.k}"></i></div></div>${S.map(([f,l])=>`<label for="r-${x.k}-${f}">${l}<output id="o-${x.k}-${f}"></output><input type="range" id="r-${x.k}-${f}" min="0" max="3" step="1" value="${st.v[x.k][f]}"></label>`).join('')}</div>`).join(''));V.forEach(x=>S.forEach(([f])=>$(`r-${x.k}-${f}`).oninput=e=>{st.v[x.k][f]=+e.target.value;save();north()}))};
+const view=(v,top)=>{for(const n of['map','compass','launch']){$(n+'-view').hidden=n!==v;$('t-'+n).setAttribute('aria-selected',n===v)}if(top)scrollTo(0,0)};
+const route=t=>view({'#compass':'compass','#launch':'launch'}[location.hash]||'map',t);
+const box='<g class="bot"><rect x="-6" y="118" width="46" height="35" rx="7" fill="#e2492c" stroke="#fff" stroke-width="4"/><path d="M6 132v7M14 126v19M22 130v11M29 133v5" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><path d="M-10 153h54v5h-54Z" fill="#7d2110"/><circle cx="3" cy="163" r="5" fill="#1d1512"/><circle cx="31" cy="163" r="5" fill="#1d1512"/></g>';
+const nx=()=>st.gates.indexOf(0);
+const doors=()=>{const n=nx();html('doors',G.map((g,i)=>`<button type="button" class="${st.gates[i]?'yes':''}" aria-pressed="${st.gate===i}"><svg viewBox="0 0 140 168" aria-hidden="true"><path d="M10 10h120v158H10Z" fill="#7d2110"/><path d="M20 20h100v148H20Z" fill="${st.gates[i]?'#fff3cf':'#4a1409'}"/><g class="leaf"><path d="M20 20h100v148H20Z" fill="${i===st.gate?'#e2492c':'#c93c20'}"/><path d="M32 34h76v48H32ZM32 96h76v58H32Z" fill="#b9331a"/><circle cx="106" cy="90" r="6" fill="#ffd23f"/></g>${st.gates[i]?'<path d="M52 92l16 18 30-38" fill="none" stroke="#3d7d3f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>':''}${i===(n<0?4:n)?box:''}</svg><span>${g.n}</span></button>`).join(''));
+ [...$('doors').children].forEach((b,i)=>b.onclick=()=>{st.gate=i;save();doors();$('doors').children[i].focus({preventScroll:true})});
+ const i=st.gate,g=G[i],left=st.gates.filter(x=>!x).length;
+ html('gate',`<div><h2>${g.n}</h2><p class="test">${g.t}</p><button type="button" class="done" id="done" aria-pressed="${!!st.gates[i]}">${st.gates[i]?'Open. Tap to close it again':'We passed this test'}</button></div><dl><dt>When</dt><dd>${g.by}</dd><dt>How to pass</dt><dd>${g.h}</dd><dt>If you cannot</dt><dd>${g.m}</dd></dl>`);
+ $('done').onclick=()=>{st.gates[i]=st.gates[i]?0:1;if(st.gates[i]&&nx()>=0)st.gate=nx();save();doors();sheet();$('done').focus({preventScroll:true})};
+ $('verd').textContent=n<0?'All five are open. Launch.':`Do not launch yet. ${left===1?'One door is':['','','Two','Three','Four','All five'][left]+' doors are'} still closed. Next: ${G[n].n.toLowerCase()}.`};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sheet=()=>{const f=(k,l)=>(st.b[k]||'').trim()?esc(st.b[k].trim()):`<mark>${l}</mark>`,m=best().p,c=parseFloat(st.b.per),shut=G.filter((g,i)=>!st.gates[i]).map(g=>g.n.toLowerCase());
+ html('sheet',`<h3>Polymer launch page</h3><h4>Who it is for</h4><p>${m.k==='eu'?'One industry in one European country':m.n}, starting with teams that want private calls.</p><h4>What it does</h4><p>Answers calls about ${f('call','kind of call')} from start to finish, and hands the hard ones to a human.</p><h4>Why they will choose it</h4><p>Callers' voices stay on computers the customer controls. One graphics card carries ${f('per','calls per card')} live calls${c>0?c>21?', against about 21 in NVIDIA\'s published setup':'. NVIDIA\'s published setup carries about 21, so this does not yet prove the size story':''}.</p><h4>What is in the box</h4><p>It replies in ${f('speed','reply time')}, speaks ${f('lang','languages')} and connects to ${f('phone','phone system')}.</p><h4>What it costs</h4><p>${f('price','yearly price')} a year.</p><h4>What must be true before launch</h4><p>${shut.length?'Still to pass: '+shut.join(', ')+'.':'All five tests are passed. Ready to launch.'}</p>`)};
+const launch=()=>{html('scope',SCO.map(x=>`<div style="--c:${x[1]};--t:${x[2]}"><h3>${x[0]}</h3><ul>${x[3].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join(''));
+ html('week',WK.map(w=>`<div><h3>${w[0]}</h3><b>${w[1]}</b><p>${w[2]}</p></div>`).join(''));
+ html('blanks',BL.map(b=>`<label for="b-${b[0]}">${b[1]}<input id="b-${b[0]}" placeholder="${b[2]}" maxlength="80" autocomplete="off"></label>`).join(''));
+ BL.forEach(([k])=>{$('b-'+k).value=st.b[k]||'';$('b-'+k).oninput=e=>{st.b[k]=e.target.value;save();sheet()}});
+ $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText($('sheet').innerText)}catch(e){ok=0;getSelection().selectAllChildren($('sheet'))}$('copy').textContent=ok?'Copied':'Selected. Press copy on your keyboard';setTimeout(()=>$('copy').textContent='Copy the page',2500)};doors();sheet()};
+const start=d=>{let l;try{l=JSON.parse(localStorage.getItem('polymer-v2'))}catch(e){}
+ for(const o of[l,d])if(o&&typeof o==='object'){const v=o.v||{};for(const k of['calls','per','cost'])if(+o[k]>0)st[k]=+o[k];for(const k of['footprint','runway'])if(o[k])st[k]=o[k];if(OPT[o.opt])st.opt=o.opt;if(R[o.say])st.say=o.say;st.guess=o.guess||st.guess;st.checks=o.checks||st.checks;if(Array.isArray(o.gates)&&o.gates.length===5)st.gates=o.gates.map(x=>x?1:0);if(G[o.gate])st.gate=o.gate;if(o.b&&typeof o.b==='object')st.b={...o.b};V.forEach(x=>Object.assign(st.v[x.k],v[x.k]||{}))}
+ btns('picks',OPT.map(o=>o.n),opt);btns('says',R.map(r=>r.q),say);btns('jump',V.map(x=>x.n),doc);opt(st.opt);say(st.say);quiz();
+ const SC=[['#fff','#1d1512'],['#ffd23f','#1d1512'],['#ffb39f','#1d1512'],['#c93c20','#fff'],['#4a1409','#fff']];
+ html('five',F.map((f,i)=>`<li style="--i:${i};--c:${SC[i][0]};--t:${SC[i][1]}">${i===4?'<svg viewBox="0 0 150 130" aria-hidden="true"><path d="M58 20h84v110H58Z" fill="#7d2110"/><path d="M68 30h64v100H68Z" fill="#ffe9b8"/><path d="M132 30l16-12v112h-16Z" fill="#e2492c"/><rect x="24" y="72" width="58" height="42" rx="8" fill="#e2492c" stroke="#fff" stroke-width="4"/><path d="M40 89v8M49 82v22M58 87v12M67 91v4" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><path d="M18 114h70v6H18Z" fill="#7d2110"/><circle cx="34" cy="124" r="6" fill="#1d1512"/><circle cx="72" cy="124" r="6" fill="#1d1512"/></svg>':''}<h3>${f[0]}</h3><p>${f[1]}</p><p>${f[2]}</p></li>`).join(''));
+ const DT=['Too much hardware to buy, house and approve. The door stays locked.','Small enough to approve. The door opens, and the voice stays inside.'];
+ const go=i=>{$('door').setAttribute('class',i?'poly':'big');$('door-t').textContent=DT[i];pressed('try',i)};
+ let intro=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches){go(0);intro=setTimeout(()=>go(1),2300)}
+ [...$('try').children].forEach((b,i)=>b.onclick=()=>{clearTimeout(intro);go(i)});
+ for(const k of['calls','per','cost']){$(k).value=st[k];$(k).oninput=e=>{st[k]=+e.target.value;save();calc()}}calc();
+ html('ticks',Array.from({length:40},(_,i)=>`<path d="M200 ${i%8?88:84}V${i%8?94:100}" stroke="var(--ink)" stroke-width="${i%8?2:4}" transform="rotate(${i*9} 200 176)"/>`).join(''));
+ launch();sw();rows();north();route();
+ window.claude?.hot?.snapshot?.(()=>st)};
+document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>b.dataset.to==='compass'?location.hash='compass':$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+$('t-launch').onclick=$('to-launch').onclick=()=>{location.hash='launch'};$('t-map').onclick=()=>{location.hash='map'};$('t-compass').onclick=$('to-compass').onclick=()=>{location.hash='compass'};
+addEventListener('hashchange',()=>route(true));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
