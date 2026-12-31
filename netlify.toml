@@ -1,2 +1,7 @@
 [build]
   publish = "public"
+
+[[redirects]]
+  from = "/calculator"
+  to = "/#calculator"
+  status = 302
