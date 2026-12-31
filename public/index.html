@@ -262,11 +262,11 @@ a{color:inherit;text-underline-offset:3px}[hidden]{display:none!important}
 <label for="len">Minutes per call <output id="o-len"></output><input type="range" id="len" min="2" max="30" step="1"></label>
 <label for="ip">Interpreter price a minute <output id="o-ip"></output><input type="range" id="ip" min="0.45" max="4" step="0.05"></label>
 <label for="hum">Calls that still need a person <output id="o-hum"></output><input type="range" id="hum" min="0" max="80" step="5"></label></section>
-<section><h2>2. The server Polymer needs</h2><p>Samer, pick the smallest one it runs on.</p><div class="srv" id="srv"></div>
-<label for="hold" style="margin-top:22px">Live calls one server can handle <output id="o-hold"></output><input type="range" id="hold" min="1" max="60" step="1"></label></section>
+<section><h2>2. The server Polymer needs</h2><p>Samer, pick the smallest one Polymer runs on. I do not know which it is, so I started with the small graphics chip.</p><div class="srv" id="srv"></div>
+<label for="hold" style="margin-top:22px">Live calls one server can handle <output id="o-hold"></output><input type="range" id="hold" min="1" max="60" step="1"></label><p style="margin:0">10 is my guess. Put in what you have measured.</p></section>
 <section><h2>3. Your price</h2>
 <label for="fee">What Polymer charges a month <output id="o-fee"></output><input type="range" id="fee" min="0" max="20000" step="250"></label>
-<p style="margin:0">I guessed the 80 cent server, 10 live calls and $3,000. Please replace all three.</p>
+<p style="margin:0">$3,000 is my guess. Put in what you plan to charge.</p>
 <button type="button" id="recalc" style="margin-top:16px;border:2px solid #fff;background:none;border-radius:99px;padding:0 22px;font-weight:700">Back to my starting numbers</button></section></div>
 <div class="rcpt"><h2>The customer's bill</h2><p>One phone line, one month</p><table class="bl"><tbody id="math"></tbody></table><div class="res" id="res" aria-live="polite"><b id="verdict"></b></div><p id="why" style="margin-top:16px;font-size:15px"></p></div></div></div></section>
 <section class="band cmp"><div class="in"><h2>Three ways to translate the same calls</h2><div class="ways" id="cb"></div>
