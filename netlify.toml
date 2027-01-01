@@ -5,3 +5,8 @@
   from = "/calculator"
   to = "/#calculator"
   status = 302
+
+[[redirects]]
+  from = "/market"
+  to = "/#market"
+  status = 302
